@@ -1,6 +1,7 @@
 **Getting started**
 * [[Home]]
 * [[Self-hosting]]
+* [[Building-the-server]]
 * [[Configuration]]
 * [[Reverse-proxy]]
 * [[Upgrading]]

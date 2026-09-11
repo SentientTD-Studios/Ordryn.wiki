@@ -32,21 +32,16 @@ go test ./internal/server/ -run 'TestOpenAPI|TestServerAPIV1' -count=1
 
 CI builds the SPA on pushes/PRs (`.github/workflows/build-assets.yml` and `go-test.yml`).
 
+## Building locally
+
+`make run` and `make build` stamp `version.Version` from `git describe --tags --abbrev=0`. Plain `go run .` / `go build` without `-ldflags` do not. Production binaries copied out of the git tree: [[Building-the-server]].
+
 ## Releasing
 
-Bump [`internal/version/version.go`](https://github.com/SentientTD-Studios/Ordryn/blob/dev/internal/version/version.go):
+The git tag is the version; nothing in source is bumped.
 
-```bash
-make bump-patch   # also commit + annotated tag
-make bump-minor
-make bump-major
-```
+1. Merge the intended changes to `main`.
+2. Publish a GitHub Release named `vX.Y.Z` targeting `main` (creates the tag). That is enough; CI stamps server binaries and attaches `web-dist`.
+3. Hosts that `git pull` then rebuild must fetch tags and stamp `-ldflags` if the binary is stored outside the checkout. See [[Building-the-server]].
 
-Dry-run (file only):
-
-```bash
-./scripts/bump-version.sh patch
-./scripts/bump-version.sh set v1.2.3
-```
-
-Then `git push && git push --tags`. Bump `openapi.yaml` `info.version` only for large or breaking API contract changes.
+Do not move or reuse published version tags. Bump `openapi.yaml` `info.version` only for large or breaking API contract changes.

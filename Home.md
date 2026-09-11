@@ -10,6 +10,7 @@ You only need [this repository](https://github.com/SentientTD-Studios/Ordryn). A
 ## Docs
 
 * [[Self-hosting]] — install and first run
+* [[Building-the-server]] — stamp the git tag into the binary (`make build`, systemd)
 * [[Configuration]] — `.env`, bootstrap, email, site overlay
 * [[Reverse-proxy]] — nginx, `BASE_PATH`, HTTPS
 * [[Upgrading]] — migrations and required operator changes

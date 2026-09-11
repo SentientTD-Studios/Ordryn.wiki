@@ -37,17 +37,17 @@ Optional keys and bootstrap flags are listed in [[Configuration]] and [`.env.exa
 npm run build:web
 ```
 
-3. Run the server:
+3. Run the server (`make run` stamps the latest git tag into the process):
 
 ```bash
-go run .
+make run
 ```
 
-Or build a binary:
+Or `go run .` from a tagged checkout (version is resolved from `git describe` at start). For a binary you will copy out of the tree (systemd, `/var/www/…`), stamp the tag at compile time — see [[Building-the-server]]:
 
 ```bash
-go build -o gotodo .
-./gotodo
+make build
+./GoTodo
 ```
 
 Open http://localhost:8080/
@@ -78,6 +78,7 @@ Migrations run automatically on startup (`internal/storage/migrations.go`). You 
 
 ## Next
 
+* [[Building-the-server]] to stamp the git tag into a production binary
 * [[Configuration]]
 * [[Reverse-proxy]] for a public URL or subpath
 * [[Local-development]] for Vite hot reload and tests

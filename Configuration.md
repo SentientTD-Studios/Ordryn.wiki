@@ -20,7 +20,7 @@ If `REDIS_URL` is unset you can use `REDIS_ADDR` and optional `REDIS_PASSWORD` i
 | `GOTODO_MODE` | `full` | `full` = UI + API, `api` = JSON only |
 | `BASE_PATH` | `/` | Public URL prefix, e.g. `/gotodo` |
 | `USE_HTTPS` | `false` | Cookie Secure flag / HTTPS assumptions |
-| `SITE_NAME`, `SITE_VERSION`, `DEFAULT_TIMEZONE`, `SHOW_CHANGELOG`, `ASSET_VERSION` | (see example) | Branding overlay |
+| `SITE_NAME`, `DEFAULT_TIMEZONE`, `SHOW_CHANGELOG`, `ASSET_VERSION` | (see example) | Branding overlay. Site version is the running binary (git tag), not an env/config field. See [[Building-the-server]]. |
 
 ## First-boot bootstrap
 

@@ -1,6 +1,6 @@
 Schema migrations run automatically when the process starts. You do not run a separate migrate step.
 
-App version lives in [`internal/version/version.go`](https://github.com/SentientTD-Studios/Ordryn/blob/dev/internal/version/version.go) and is reported by `GET /api/v1/health`. It is **not** changed by `go build`, `npm run build:web`, or CI.
+App version is the git tag, reported by `GET /api/v1/health` and Admin → Site version. GitHub Release binaries are already stamped. A `git pull` checkout reports the latest reachable tag. A binary copied out of the tree (systemd) must be built with `-ldflags` or it stays `"dev"` and the changelog is empty — see [[Building-the-server]]. `npm run build:web` does not set the Go version.
 
 ## Operator changes to expect
 
@@ -22,4 +22,4 @@ When moving a host forward, check these — they are the ones that require a con
 3. Restart the process (migrations apply on boot).
 4. `curl -s http://HOST:PORT/api/v1/health` and confirm `mode`, `api_enabled`, and `redis_ok`.
 
-Cutting a server release (maintainers): `make bump-patch` / `bump-minor` / `bump-major`, then `git push && git push --tags`. See [[Local-development]].
+Cutting a server release (maintainers): merge to `main`, then publish a GitHub Release named `vX.Y.Z`. See [[Local-development]]. Operators who build on the host: [[Building-the-server]].
