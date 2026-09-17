@@ -3,7 +3,7 @@ These projects talk to Ordryn’s `/api/v1`. They are **not** required to self-h
 | Project | Role |
 |---------|------|
 | [ordryn-examples](https://github.com/SentientTD-Studios/ordryn-examples) | Example programs (not the server binary). Currently a desktop GUI (Fyne), interactive TUI, and one-shot CLI under [`terminal-gui/`](https://github.com/SentientTD-Studios/ordryn-examples/tree/main-clean/terminal-gui). |
-| [ordryn-android](https://github.com/SentientTD-Studios/ordryn-android) | Official Android client (separate repo). |
+| Ordyn-Android | Official Android client (separate repo) - this repo is private for the time being. |
 
 Each example has its own README for build and usage.
 
