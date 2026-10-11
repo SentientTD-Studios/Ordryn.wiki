@@ -1,12 +1,12 @@
 ## Vue hot reload
 
-Terminal 1 — API (Redis required; API must be enabled):
+Terminal 1: API (Redis required; API must be enabled):
 
 ```bash
-GOTODO_MODE=full go run .
+ORDRYN_MODE=full go run .
 ```
 
-Terminal 2 — Vite (proxies `/api` → `:8080`):
+Terminal 2: Vite (proxies `/api` → `:8080`):
 
 ```bash
 npm run dev:web
@@ -21,16 +21,24 @@ From `web/`: `npm ci && npm run dev`. Production build: `npm run build:web` (out
 No `.env` file is required for tests; a test session key is used automatically under `go test`.
 
 ```bash
-go test ./...
+go test ./...     # Go (domain tests start an embedded PostgreSQL)
+npm test            # Vue unit tests (node:test)
+make test           # both
 ```
 
-OpenAPI coverage (registered `/api/v1` routes must appear in `openapi.yaml`):
+`npm run build:web` also type-checks the SPA (`vue-tsc`) before the Vite build.
+
+OpenAPI coverage (every registered `/api/v2` route must appear in `openapi.yaml`):
 
 ```bash
 go test ./internal/server/ -run 'TestOpenAPI|TestServerAPIV1' -count=1
 ```
 
-CI builds the SPA on pushes/PRs (`.github/workflows/build-assets.yml` and `go-test.yml`).
+CI runs Go tests and builds the SPA on pushes and PRs (`.github/workflows/go-test.yml`, `build-assets.yml`). `release_web_dist.yml` attaches the `web-dist` zip to releases.
+
+## Extensions while developing
+
+Clone [Ordryn-Extensions](https://github.com/SentientTD-Studios/Ordryn-Extensions) and copy (or symlink) the folders you need into `data/extensions/`, which is gitignored. Edit a manifest, then click **Reload Extensions** in Admin; no restart needed. Test copies used by `go test` live in `internal/extensions/testdata/extensions`. Keep them in sync with the extensions repo when you change events or templates.
 
 ## Building locally
 

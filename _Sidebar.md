@@ -3,7 +3,9 @@
 * [[Self-hosting]]
 * [[Building-the-server]]
 * [[Configuration]]
+* [[Admin-settings]]
 * [[Reverse-proxy]]
+* [[Extensions]]
 * [[Upgrading]]
 
 **Using the API**
