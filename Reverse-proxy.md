@@ -31,6 +31,8 @@ location /gotodo/ {
 
 **Do not** turn on `proxy_intercept_errors` (or equivalent `error_page` rewriting) for this location. It replaces API JSON 400/401 responses with HTML.
 
+If the proxy runs on another machine or container, add its address to `TRUSTED_PROXIES` so rate limits and sign-in lockouts see real client IPs via `X-Forwarded-For`. The default (`loopback`) only trusts a same-host proxy; the server logs a warning when it receives `X-Forwarded-For` from an unlisted address. See [[Configuration]].
+
 Browser: `/gotodo/…` · Go receives: `/…` · the SPA still knows the public prefix via `<meta name="gotodo-base">`. The server rewrites Vite `./assets` URLs to `/gotodo/assets/…` so nested routes work without a `<base href>` (which would break in-page `#` anchors).
 
 Strip and preserve-prefix proxies can both work if `BASE_PATH` matches the public URL. For a subpath demo, set `BASE_PATH=/gotodo` and proxy `/gotodo/` to the backend.
@@ -50,8 +52,8 @@ If changes from other users or tabs only show up after a reload, the stream is b
 
 ## HTTPS
 
-Set `USE_HTTPS=true` when the site is served over TLS (cookie Secure flag). Terminate TLS at the proxy; Go can still listen on HTTP locally. Forward `X-Forwarded-Proto` so links Ordryn builds, such as the GitHub OAuth callback and device-login URLs, use `https`. Optionally set `ENV=production` to send an HSTS header.
+Set `USE_HTTPS=true` when the site is served over TLS (cookie Secure flag — implied automatically when `PUBLIC_URL` starts with `https://`). Terminate TLS at the proxy; Go can still listen on HTTP locally. Forward `X-Forwarded-Proto` so links Ordryn builds, such as the GitHub OAuth callback and device-login URLs, use `https`. Optionally set `ENV=production` to send an HSTS header.
 
-Set `PUBLIC_URL` (for example `https://todo.example.com/gotodo`) so extension messages link back to the right place.
+Set `PUBLIC_URL` (for example `https://todo.example.com/gotodo`) so links in emails and extension messages point at the right place, not a client-supplied Host header. See [[Configuration]].
 
-Contributor notes for the Vue app live in [`web/README.md`](https://github.com/SentientTD-Studios/Ordryn/blob/dev/web/README.md).
+Contributor notes for the Vue app live in [`web/README.md`](https://github.com/SentientTD-Studios/Ordryn/blob/main/web/README.md).

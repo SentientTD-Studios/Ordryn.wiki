@@ -11,7 +11,7 @@ Most runtime settings are stored in PostgreSQL (`site_settings`) and edited by a
 | Keep deleted tasks in the trash for (days) | Default 30. Deleted tasks (with their subtasks) are restorable until a background job purges them. |
 | Allow file attachments on tasks, largest file (MB) | See [Attachments](#attachments). Off by default. |
 | Show changelog | In-app changelog from GitHub Releases (see `GITHUB_REPO` in [[Configuration]]). |
-| Enable external REST API | Required for API keys, the Android app, device SSO, AI agents, and MCP. Same as `ORDRYN_BOOTSTRAP_ENABLE_API=true`. |
+| Enable external REST API | Required for API keys, the Android app, device SSO, AI agents, and MCP. Also chosen as `enable_api` during first-time setup (`/setup`). |
 | Enable inbound webhooks | Allows `POST /api/v2/webhooks/inbound` for projects that turn it on. |
 | Global announcement | Banner shown to every signed-in user. |
 

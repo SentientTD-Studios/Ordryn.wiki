@@ -1,6 +1,6 @@
 ## Vue hot reload
 
-Terminal 1: API (Redis required; API must be enabled):
+Terminal 1: API (the default state store works out of the box; complete first-time setup at `/setup` on a fresh install):
 
 ```bash
 ORDRYN_MODE=full go run .
@@ -14,16 +14,18 @@ npm run dev:web
 
 Open http://localhost:5173/
 
-From `web/`: `npm ci && npm run dev`. Production build: `npm run build:web` (output `web/dist/`). Details: [`web/README.md`](https://github.com/SentientTD-Studios/Ordryn/blob/dev/web/README.md).
+From `web/`: `npm ci && npm run dev`. Production build: `npm run build:web` (output `web/dist/`). Details: [`web/README.md`](https://github.com/SentientTD-Studios/Ordryn/blob/main/web/README.md).
 
 ## Tests
 
 No `.env` file is required for tests; a test session key is used automatically under `go test`.
 
 ```bash
-go test ./...     # Go (domain tests start an embedded PostgreSQL)
-npm test            # Vue unit tests (node:test)
-make test           # both
+go test ./...                                  # Go (domain tests start an embedded PostgreSQL)
+npm --prefix web test                          # Vue unit tests (node:test)
+node --test tools/ollama-agent/*.test.mjs      # agent tool tests
+make test                                      # all three suites
+make test-web                                  # the two npm/node suites only
 ```
 
 `npm run build:web` also type-checks the SPA (`vue-tsc`) before the Vite build.

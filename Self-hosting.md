@@ -2,7 +2,7 @@
 
 * Go 1.24+ (only if you build from source; [Release](https://github.com/SentientTD-Studios/Ordryn/releases) binaries need no Go)
 * PostgreSQL. The `pg_trgm` extension is used for fast search when available. Ordryn creates it if the database user is allowed to, and falls back to slower search otherwise.
-* Redis (required for API auth, rate limits, device SSO, undo, and live updates)
+* Redis (**optional**). API auth, rate limits, device SSO, undo tokens, and live updates need a state store — use Redis via `REDIS_URL`/`REDIS_ADDR`, or let your PostgreSQL database be the state store (`STATE_STORE=postgres`, no extra service). With nothing configured, Postgres is chosen automatically.
 * Node.js + npm (to build or develop the Vue UI, or use the `web-dist` zip from a release)
 
 ## Quick start (full mode)
@@ -26,10 +26,9 @@ DB_USER=youruser
 DB_PASSWORD=yourpassword
 DB_NAME=ordryn
 SESSION_KEY=your-32-char-or-longer-secret-key!!
-REDIS_URL=redis://localhost:6379/0
 ```
 
-Optional keys and bootstrap flags are listed in [[Configuration]] and [`.env.example`](https://github.com/SentientTD-Studios/Ordryn/blob/dev/.env.example).
+Redis is optional (Postgres can be the state store — see [[Configuration]]). Optional keys are listed in [[Configuration]] and [`.env.example`](https://github.com/SentientTD-Studios/Ordryn/blob/main/.env.example).
 
 The server listens on `127.0.0.1:8080` by default. That is right behind a reverse proxy on the same host. To open it to other machines directly, set `HOST=0.0.0.0`.
 
@@ -54,6 +53,10 @@ make build
 
 Open http://localhost:8080/
 
+## First run: setup token
+
+As long as the site has no user accounts, each start prints a **setup token** to its log. Open `/setup`, enter the token, and create the first admin account — the form also sets the site name, site mode, timezone, registration rules, and whether the external REST API is enabled from the outset. The token **changes on every restart until setup is finished**, so use the newest one; `GET /api/v2/setup` only reports whether setup is still required.
+
 ## After first login
 
 As the admin, open **Admin** and review:
@@ -71,17 +74,14 @@ Run the JSON API without serving the UI:
 
 ```bash
 export ORDRYN_MODE=api
-export ORDRYN_BOOTSTRAP_ADMIN_EMAIL=admin@example.com
-export ORDRYN_BOOTSTRAP_ADMIN_PASSWORD='choose-a-strong-password'
-export ORDRYN_BOOTSTRAP_ENABLE_API=true
-export ORDRYN_BOOTSTRAP_CREATE_API_KEY=true
-# Also set DB_*, SESSION_KEY, REDIS_URL in .env
+# Also set DB_* and SESSION_KEY in .env (REDIS_URL only if you want Redis as the state store)
 
 go run . --mode=api
 curl -s http://localhost:8080/api/v2/health
+# {"ok":true}  — 503 with {"ok":false} if a backend is down.
 ```
 
-On first boot, bootstrap may print a one-time API key named `bootstrap`. Use `Authorization: Bearer <key>` against `/api/v2`. See [[API]].
+First boot prints a setup token to the log (see above). In api mode, `POST` it with your details to `/api/v2/setup` — the response signs you in and returns your profile. To call `/api/v2` yourself, create personal keys under **Settings → API keys** or via `POST /api/v2/api-keys` with that session, then use `Authorization: Bearer <key>`. See [[API]].
 
 In `api` mode, `/` is not the web app (expect 404).
 
